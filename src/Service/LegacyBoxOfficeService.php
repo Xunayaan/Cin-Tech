@@ -8,7 +8,7 @@ final class LegacyBoxOfficeService
 {
     public function formatBadge(array $entry): string
     {
-        return '[' . strtoupper($entry['tag']) ?? 'Inconnue'. '] ' . $entry['title'];
+        return '[' . strtoupper($entry['tag'] ?? 'STANDARD') . '] ' . $entry['title'];
     }
 
     /**
@@ -16,7 +16,9 @@ final class LegacyBoxOfficeService
      */
     public function calculateAverageRating(array $ratings): float
     {
-        $average = array_sum($ratings) / count($ratings) ;
+      
+       
+        $average = count($ratings) > 0 ? array_sum(array_filter($ratings, fn($rating) => $rating !== null)) / count(array_filter($ratings, fn($rating) => $rating !== null)) : 0.0; 
 
         return round($average, 1);
     }
@@ -25,8 +27,10 @@ final class LegacyBoxOfficeService
     {
         $price = $basePrice;
 
-        if ($age < 18 || $age > 65) {
-            $price *= 0.75;
+        if ($age < 18) {
+            $price = $price * 25 / 100;
+        } elseif ($age >= 65 && $isMember) {
+            $price = $price * 20 / 100;
         } elseif ($isMember) {
             $price *= 0.80;
         }
