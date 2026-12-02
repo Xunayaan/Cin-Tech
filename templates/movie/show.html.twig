@@ -13,12 +13,32 @@
             <p class="card-text">Année : {{ movie.dateSortie ? movie.dateSortie|date('d/m/Y') : 'Inconnue' }}</p>
             <p class="card-text">Catégorie : {{ movie.category.nom }}</p>
             <p class="card-text">Note : {{ movie.note }} {% if movie.note >= 4.5 %} Coup de coeur {% endif %}</p>
+            {% if is_granted('ROLE_USER') %}
+                <a href="{{ path('app_review_form', {'id_movie': movie.id}) }}" class="btn btn-primary">Ajouter un avis</a>
+            {% endif %}
+            {% if is_granted('ROLE_ADMIN') %}
             <a href="{{ path('app_movie_edit', {'id': movie.id}) }}" class="btn-solid theme-primary">Modifier</a>
             <form method="post" action="{{ path('app_movie_delete', {'id': movie.id}) }}">
                 <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ movie.id) }}">
                 <button class="btn btn-danger">Supprimer</button>
             </form>
+            {% endif %}
         </div>
     </div>
+
+    <h2>Avis</h2>
+    {% if movie.reviews|length > 0 %}
+        <ul>
+            {% for review in movie.reviews %}
+                <li>
+                    <strong>Note :</strong> {{ review.rating }}<br>
+                    <strong>Commentaire :</strong> {{ review.comment }}<br>
+                    <strong>Date :</strong> {{ review.createdAt ? review.createdAt|date('d/m/Y H:i') : 'Inconnue' }}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Aucun avis pour ce film.</p>
+    {% endif %}
 
 {% endblock %}

@@ -11,6 +11,7 @@ use Symfony\Component\Routing\Attribute\Route;
 use App\Repository\MovieRepository;
 use App\Entity\Movie;
 use App\Form\MovieType;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 final class MovieController extends AbstractController
 {
@@ -60,7 +61,9 @@ final class MovieController extends AbstractController
         return $this->render('movie/index.html.twig', ['movies' => $movies]);
     }
 
-    #[Route('/catalogue/form', name : 'app_movie_form')]
+
+    #[Route('/catalogue/add', name : 'app_movie_form')]
+    #[IsGranted('ROLE_ADMIN')]
     public function new(Request $request, EntityManagerInterface $em): Response
     {
         $movie = new Movie();
@@ -82,7 +85,9 @@ final class MovieController extends AbstractController
         return $this->render('movie/form.html.twig',['form' => $form]);
     }
 
+
     #[Route('/catalogue/{id}/edit', name : 'app_movie_edit', requirements:['id' => '\d+'], methods: ['GET','POST'])]
+    #[IsGranted('ROLE_ADMIN')]
     public function edit(Movie $movie, Request $request, EntityManagerInterface $em): Response
     {
         $form = $this ->createForm(MovieType::class, $movie);
@@ -96,7 +101,9 @@ final class MovieController extends AbstractController
         return $this->render('movie/form.html.twig' , ['form' => $form]);
     }
 
+
     #[Route('/catalogue/{id}', name : 'app_movie_delete', requirements:['id' => '\d+'], methods: ['POST'])]
+    #[IsGranted('ROLE_ADMIN')]
     public function delete(Movie $movie, Request $request, EntityManagerInterface $em) : Response 
     {
         $token = $request->getPayload()->getString('_token');
