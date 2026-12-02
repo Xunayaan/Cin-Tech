@@ -44,7 +44,7 @@ final class MovieController extends AbstractController
     //     ]);
     // }
 
-    #[Route('/catalogue/{id}', name : 'app_movie_show', requirements:['id' => '\d+'])]
+    #[Route('/catalogue/{id}', name : 'app_movie_show', requirements:['id' => '\d+'], methods: ['GET'])]
     public function show(MovieRepository $MovieRepository, int $id) : Response{
         $movie = $MovieRepository->find($id);
         if (!$movie) {
