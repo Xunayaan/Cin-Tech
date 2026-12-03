@@ -21,6 +21,7 @@ Plateforme Symfony de catalogue de films.
 
 ```bash
 # 1. Dépendances
+git clone https://github.com/Xunayaan/Cin-Tech
 composer install
 
 # 2. Configuration locale (fichier .env.local, non versionné)
