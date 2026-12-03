@@ -1,53 +1,46 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Hello MovieController!{% endblock %}
+{% block title %}Catalogue | CinéTech{% endblock %}
 
 {% block body %}
-<style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
-</style>
-
-
-<div class="example-wrapper">
-    {# <h1>Hello {{ controller_name }}! ✅</h1> #}
-
-    {# <p>Votre recherche est : {{ recherche }}</p> #}
-    {# Id du catalogue : {{ id }} #}
-
-    {# {{% if isset(movies) %}} #}
-        {# <h2>Liste des films :</h2>
-      {% for movie in movies %}
-        <div>
-            <h3>{{ movie.title }} ({{ movie.year }})</h3>
-            <p>Catégorie : {{ movie.category }}</p>
-            <p>Synopsis : {{ movie.synopsis }}</p>
-            <p>Note : {{ movie.rating }}</p>
-        </div>
-      {% endfor %} #}
-    {# {{% endif %}} #}
-    <div class="row align-items-start">
-        <h2> Listes des {{ movies|length }} films : </h2>
-        {% for movie in movies %}
-            <section class="card" style="max-width: 320px">
-            <div class="col">
-            <div class="card-body">
-                <h4 class="card-title"><a href="{{ path('app_movie_show', {'id': movie.id}) }}">{{ movie.Titre }}</a></h4>
-                <p class="card-text">{{ movie.synopsis }}</p>
-                <p class="card-text">Année : {{ movie.dateSortie ? movie.dateSortie|date('d/m/Y') : 'Inconnue' }}</p>
-                <p class="card-text">Catégorie : {{ movie.category.nom }}</p>
-                <p class="card-text">Note : {{ movie.note }} {% if movie.note >= 4.5 %} Coup de coeur {% endif %}</p>
-            </div>
-            </div>
-            </section>
-        {% endfor %}
-       
+<section class="page-heading catalogue-heading">
+    <div>
+        <p class="eyebrow">À découvrir</p>
+        <h1>Le catalogue</h1>
+        <p>Des histoires à voir, à revoir et à ajouter à votre liste.</p>
     </div>
+    <span class="catalogue-heading__count">{{ movies|length }} film{{ movies|length == 1 ? '' : 's' }}</span>
+</section>
 
-
-    <ul>
-        <li>Your controller at <code>C:/Users/leian/Documents/Symfony/CineTech/src/Controller/MovieController.php</code></li>
-        <li>Your template at <code>C:/Users/leian/Documents/Symfony/CineTech/templates/movie/index.html.twig</code></li>
-    </ul>
-</div>
+{% if movies is empty %}
+    <div class="empty-state">
+        <h2>Le catalogue est encore vide</h2>
+        <p>Revenez bientôt pour découvrir les premiers films.</p>
+    </div>
+{% else %}
+    <div class="movie-grid">
+        {% for movie in movies %}
+            <article class="movie-card">
+                <div class="movie-card__poster" aria-hidden="true">
+                    <span>{{ movie.category.nom|slice(0, 1)|upper }}</span>
+                    <small>CINÉTECH</small>
+                </div>
+                <div class="movie-card__content">
+                    <p class="eyebrow">{{ movie.category.nom }}</p>
+                    <h2><a href="{{ path('app_movie_show', {'id': movie.id}) }}">{{ movie.Titre }}</a></h2>
+                    <p class="movie-card__synopsis">{{ movie.synopsis }}</p>
+                    <div class="movie-card__meta">
+                        <span>{{ movie.dateSortie ? movie.dateSortie|date('Y') : 'Année inconnue' }}</span>
+                        <span aria-hidden="true">·</span>
+                        <span>{{ movie.duree }} min</span>
+                        <span class="rating-pill">{{ movie.note }} / 5{% if movie.note >= 4.5 %} · Coup de cœur{% endif %}</span>
+                    </div>
+                    {% if is_granted('ROLE_USER') %}
+                        {% include '_partials/_watchlist_buttons.html.twig' with {movie: movie, status: watchStatuses[movie.id] ?? null} only %}
+                    {% endif %}
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+{% endif %}
 {% endblock %}

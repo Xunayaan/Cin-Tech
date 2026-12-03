@@ -1,26 +1,20 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Category{% endblock %}
+{% block title %}{{ category.nom }} | CinéTech{% endblock %}
 
 {% block body %}
-    <h1>Category</h1>
-
-    <table class="table">
-        <tbody>
-            <tr>
-                <th>Id</th>
-                <td>{{ category.id }}</td>
-            </tr>
-            <tr>
-                <th>Nom</th>
-                <td>{{ category.nom }}</td>
-            </tr>
-        </tbody>
-    </table>
-
-    <a href="{{ path('app_category_index') }}">back to list</a>
-
-    <a href="{{ path('app_category_edit', {'id': category.id}) }}">edit</a>
-
-    {{ include('category/_delete_form.html.twig') }}
+    <div class="form-page">
+        <a class="back-link" href="{{ path('app_category_index') }}">← Retour aux catégories</a>
+        <div class="page-heading">
+            <p class="eyebrow">Genre de films</p>
+            <h1>{{ category.nom }}</h1>
+        </div>
+        <div class="page-panel">
+            <p><span class="text-muted">Identifiant</span><br><strong>#{{ category.id }}</strong></p>
+            <div class="page-actions">
+                <a class="btn btn-outline-primary" href="{{ path('app_category_edit', {'id': category.id}) }}">Modifier</a>
+                {{ include('category/_delete_form.html.twig') }}
+            </div>
+        </div>
+    </div>
 {% endblock %}

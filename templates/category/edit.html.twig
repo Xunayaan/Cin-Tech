@@ -1,13 +1,18 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Edit Category{% endblock %}
+{% block title %}Modifier une catégorie | CinéTech{% endblock %}
 
 {% block body %}
-    <h1>Edit Category</h1>
-
-    {{ include('category/_form.html.twig', {'button_label': 'Update'}) }}
-
-    <a href="{{ path('app_category_index') }}">back to list</a>
-
-    {{ include('category/_delete_form.html.twig') }}
+    <div class="form-page">
+        <a class="back-link" href="{{ path('app_category_index') }}">← Retour aux catégories</a>
+        <div class="page-heading">
+            <p class="eyebrow">Organisation du catalogue</p>
+            <h1>Modifier {{ category.nom }}</h1>
+        </div>
+        <div class="form-card">
+            {{ include('category/_form.html.twig', {button_label: 'Enregistrer les modifications'}) }}
+            <div class="form-divider"></div>
+            {{ include('category/_delete_form.html.twig') }}
+        </div>
+    </div>
 {% endblock %}

@@ -3,17 +3,23 @@
 {% block title %}Ajouter un film{% endblock %}
 
 {% block body %}
-<a href="{{ path('app_movie_list') }}" class="btn btn-primary mb-3">Retour à la liste</a>
-    <h1>Ajouter un film</h1>
-
-    {{ form_start(form) }}
-        {{ form_row(form.Titre) }}
-        {{ form_row(form.synopsis) }}
-        {{ form_row(form.date_sortie) }}
-        {{ form_row(form.category) }}
-        {{ form_row(form.note) }}
-        {{ form_row(form.duree)}}
-        <button type="submit" class="btn">Ajouter</button>
-    {{ form_end(form) }}
-
+<div class="form-page">
+    <a class="back-link" href="{{ path('app_movie_list') }}">← Retour au catalogue</a>
+    <div class="page-heading">
+        <p class="eyebrow">Administration du catalogue</p>
+        <h1>Ajouter un film</h1>
+        <p>Renseignez les informations qui aideront les spectateurs à choisir leur prochain film.</p>
+    </div>
+    <div class="form-card">
+        {{ form_start(form) }}
+            {{ form_row(form.Titre) }}
+            {{ form_row(form.synopsis) }}
+            {{ form_row(form.date_sortie) }}
+            {{ form_row(form.category) }}
+            {{ form_row(form.note) }}
+            {{ form_row(form.duree) }}
+            <button type="submit" class="btn btn-primary">Ajouter le film</button>
+        {{ form_end(form) }}
+    </div>
+</div>
 {% endblock %}

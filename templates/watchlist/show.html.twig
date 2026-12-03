@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ item.movie.Titre }} - Ma Liste{% endblock %}
+
+{% block body %}
+<div class="form-page">
+    <a class="back-link" href="{{ path('app_watchlist_index', {statut: item.status.value}) }}">← Retour à ma liste</a>
+    <div class="page-heading">
+        <p class="eyebrow">Détail de votre sélection</p>
+        <h1>{{ item.movie.Titre }}</h1>
+    </div>
+    <div class="page-panel">
+        <dl class="details-list">
+            <dt>État</dt>
+            <dd><span class="status-pill">{{ item.status.label }}</span></dd>
+            <dt>Durée</dt>
+            <dd>{{ item.movie.duree }} min</dd>
+            <dt>Ajouté le</dt>
+            <dd>{{ item.addedAt|date('d/m/Y H:i') }}</dd>
+            <dt>Dernière modification</dt>
+            <dd>{{ item.updatedAt|date('d/m/Y H:i') }}</dd>
+            <dt>Note personnelle</dt>
+            <dd>{{ item.note ?: '—' }}</dd>
+        </dl>
+        <div class="page-actions">
+            <a class="btn btn-outline-secondary" href="{{ path('app_watchlist_edit', {id: item.id}) }}">Modifier</a>
+            <form method="post" action="{{ path('app_watchlist_delete', {id: item.id}) }}"
+                  onsubmit="return confirm('Retirer ce film de votre liste ?');">
+                <input type="hidden" name="_token" value="{{ csrf_token('delete_watchlist' ~ item.id) }}">
+                <button class="btn btn-outline-danger">Retirer</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
