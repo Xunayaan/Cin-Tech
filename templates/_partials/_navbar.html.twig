@@ -1,32 +1,22 @@
 
 {% block navbar %}
-    <nav class="navbar navbar-expand-lg navbar-light bg-light">
-        <div class="container">
-            <a class="navbar-brand" href="{{ path('app_home') }}">CineTech {% if app.user %}{{ app.user.email}}{% endif %}</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav">
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ path('app_movie_list') }}">Catalogue</a>
-                    </li>
-                    {% if is_granted('ROLE_ADMIN') %}
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{path ('app_movie_form')}}">Ajouter un film</a>
-                    </li>
-                    {% endif %}
-                    <li class="nav-item">
-                    {% if app.user %}
-                        <a class="nav-link" href="{{path ('app_logout')}}">Déconnexion</a>
-                    {% else %}
-                        <a class="nav-link" href="{{path ('app_register')}}">Inscription</a>
-                        <li class="nav-item">
-                        <a class="nav-link" href="{{path ('app_login')}}">Connexion</a>
-                        </li>
-                    {% endif %}
-                    </li>
+    <nav class="site-nav" aria-label="Navigation principale">
+        <div class="site-nav__inner">
+            <a class="site-brand" href="{{ path('app_home') }}">
+                <span class="site-brand__mark" aria-hidden="true">CT</span>
+                <span class="site-brand__copy">CinéTech<small>LE CINÉMA, À VOTRE RYTHME</small></span>
+            </a>
+
+            <div class="site-menu">
+                <ul class="site-menu__links site-menu__links--desktop">
+                    {% include '_partials/_navbar_links.html.twig' %}
                 </ul>
+                <details class="site-menu__mobile">
+                    <summary class="site-menu__toggle">Menu</summary>
+                    <ul class="site-menu__links">
+                        {% include '_partials/_navbar_links.html.twig' %}
+                    </ul>
+                </details>
             </div>
         </div>
     </nav>
