@@ -1,0 +1,83 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Ma Liste{% endblock %}
+
+{% block body %}
+<div class="container my-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <p class="eyebrow">Votre espace cinéma</p>
+            <h1 class="h3 mb-0">Ma liste</h1>
+        </div>
+        <a class="btn btn-primary" href="{{ path('app_watchlist_new') }}">Ajouter un film</a>
+    </div>
+
+    {# Onglets : films à voir / films déjà vus #}
+    <ul class="nav nav-tabs mb-3">
+        <li class="nav-item">
+            <a class="nav-link {{ status.value == 'to_watch' ? 'active' : '' }}"
+               href="{{ path('app_watchlist_index', {statut: 'to_watch', tri: direction}) }}">
+                À voir <span class="badge text-bg-secondary" data-watchlist-count="to_watch">{{ summary.to_watch.count }}</span>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link {{ status.value == 'watched' ? 'active' : '' }}"
+               href="{{ path('app_watchlist_index', {statut: 'watched', tri: direction}) }}">
+                Déjà vu <span class="badge text-bg-secondary" data-watchlist-count="watched">{{ summary.watched.count }}</span>
+            </a>
+        </li>
+    </ul>
+
+    <div class="watchlist-summary">
+        <span>Durée totale · {{ status.label|lower }}</span>
+        <strong data-watchlist-total="{{ status.value }}">{{ summary[status.value].label }}</strong>
+    </div>
+
+    <div class="empty-state" data-watchlist-empty {% if items|length > 0 %}hidden{% endif %}>
+        <h2>Votre liste est vide</h2>
+        <p>Ajoutez des films depuis le catalogue pour les retrouver ici.</p>
+        <a class="btn btn-primary" href="{{ path('app_movie_list') }}">Parcourir le catalogue</a>
+    </div>
+
+    {% if items|length > 0 %}
+    <div class="table-responsive watchlist-table-wrap">
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th>Film</th>
+                <th>Catégorie</th>
+                <th>Durée</th>
+                <th>
+                    <a href="{{ path('app_watchlist_index', {statut: status.value, tri: direction == 'desc' ? 'asc' : 'desc'}) }}">
+                        Ajouté le {{ direction == 'desc' ? '▼' : '▲' }}
+                    </a>
+                </th>
+                <th>État</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for item in items %}
+            <tr data-watchlist-row>
+                <td><a href="{{ path('app_movie_show', {id: item.movie.id}) }}">{{ item.movie.Titre }}</a></td>
+                <td>{{ item.movie.category.nom }}</td>
+                <td>{{ item.movie.duree }} min</td>
+                <td>{{ item.addedAt|date('d/m/Y H:i') }}</td>
+                <td>{% include '_partials/_watchlist_buttons.html.twig' with {movie: item.movie, status: item.status.value, keep: status.value} only %}</td>
+                <td class="text-nowrap">
+                    <a class="btn btn-sm btn-outline-secondary" href="{{ path('app_watchlist_show', {id: item.id}) }}">Détail</a>
+                    <a class="btn btn-sm btn-outline-secondary" href="{{ path('app_watchlist_edit', {id: item.id}) }}">Modifier</a>
+                    <form method="post" action="{{ path('app_watchlist_delete', {id: item.id}) }}" class="d-inline"
+                          onsubmit="return confirm('Retirer ce film de votre liste ?');">
+                        <input type="hidden" name="_token" value="{{ csrf_token('delete_watchlist' ~ item.id) }}">
+                        <button class="btn btn-sm btn-outline-danger">Retirer</button>
+                    </form>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,15 +1,27 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Hello HomeController!{% endblock %}
+{% block title %}Accueil | CinéTech{% endblock %}
 
 {% block body %}
-<style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
-</style>
-
-<div class="example-wrapper">
-    <h1>Bienvenue, {{ hello }}! ✅</h1>
-
+<section class="home-hero">
+    <div class="home-hero__copy">
+        <p class="eyebrow">Votre prochaine séance commence ici</p>
+        <h1>Le cinéma,<br><span>à votre façon.</span></h1>
+        <p>Bienvenue chez CinéTech. Explorez le catalogue, gardez vos envies sous la main et retrouvez les films qui vous ressemblent.</p>
+        <div class="hero-actions">
+            <a class="btn btn-primary" href="{{ path('app_movie_list') }}">Explorer le catalogue</a>
+            {% if is_granted('ROLE_USER') %}
+                <a class="btn btn-outline-light" href="{{ path('app_watchlist_index') }}">Ma liste</a>
+            {% endif %}
+        </div>
+    </div>
+    <div class="home-hero__art" aria-hidden="true">
+        <div class="home-hero__reel">CINÉ</div>
+    </div>
+</section>
+<div class="home-note">
+    <p class="eyebrow">CinéTech, c'est quoi ?</p>
+    <h2>Un espace pour les passionnés de films.</h2>
+    <p>Parcourez les fiches, découvrez les avis et composez votre prochaine liste de visionnage.</p>
 </div>
 {% endblock %}

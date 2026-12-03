@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier ma liste{% endblock %}
+
+{% block body %}
+<div class="container my-4" style="max-width: 640px">
+    <a class="back-link" href="{{ path('app_watchlist_index', {statut: item.status.value}) }}">← Retour à ma liste</a>
+    <div class="page-heading">
+        <p class="eyebrow">Mettre à jour votre sélection</p>
+        <h1 class="h3 mb-3">Modifier « {{ item.movie.Titre }} »</h1>
+    </div>
+    <div class="form-card">{{ include('watchlist/_form.html.twig') }}</div>
+</div>
+{% endblock %}

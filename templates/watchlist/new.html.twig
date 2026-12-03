@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Ajouter à ma liste{% endblock %}
+
+{% block body %}
+<div class="container my-4" style="max-width: 640px">
+    <a class="back-link" href="{{ path('app_watchlist_index') }}">← Retour à ma liste</a>
+    <div class="page-heading">
+        <p class="eyebrow">Votre prochaine séance</p>
+        <h1 class="h3 mb-3">Ajouter un film à ma liste</h1>
+    </div>
+    <div class="form-card">{{ include('watchlist/_form.html.twig') }}</div>
+</div>
+{% endblock %}

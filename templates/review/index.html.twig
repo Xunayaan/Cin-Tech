@@ -1,20 +1,16 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Hello ReviewController!{% endblock %}
+{% block title %}Avis | CinéTech{% endblock %}
 
 {% block body %}
-<style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
-</style>
-
-<div class="example-wrapper">
-    <h1>Hello {{ controller_name }}! ✅</h1>
-
-    This friendly message is coming from:
-    <ul>
-        <li>Your controller at <code>C:/Users/leian/Documents/Symfony/CineTech/src/Controller/ReviewController.php</code></li>
-        <li>Your template at <code>C:/Users/leian/Documents/Symfony/CineTech/templates/review/index.html.twig</code></li>
-    </ul>
+<div class="page-heading">
+    <p class="eyebrow">CinéTech</p>
+    <h1>Les avis de la communauté</h1>
+    <p>Découvrez les impressions des autres spectateurs et partagez les vôtres depuis la fiche d’un film.</p>
+</div>
+<div class="empty-state">
+    <h2>Choisissez un film pour commencer</h2>
+    <p>Les avis sont regroupés sur chaque fiche de film.</p>
+    <a class="btn btn-primary" href="{{ path('app_movie_list') }}">Voir le catalogue</a>
 </div>
 {% endblock %}
