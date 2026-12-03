@@ -1,0 +1,32 @@
+{#
+    Boutons « À voir » / « Déjà vu » (basculement AJAX, voir assets/controllers/watchlist_controller.js).
+    Variables : movie (Movie), status ('to_watch' | 'watched' | null), keep (optionnel, utilisé dans « Ma Liste »).
+#}
+{% set current = status ?? '' %}
+<div class="btn-group btn-group-sm watchlist-buttons" role="group" aria-label="Ma liste"
+     data-controller="watchlist"
+     data-watchlist-url-value="{{ path('app_watchlist_toggle', {id: movie.id}) }}"
+     data-watchlist-token-value="{{ csrf_token('watchlist_toggle') }}"
+     data-watchlist-status-value="{{ current }}"
+     {% if keep is defined %}data-watchlist-keep-value="{{ keep }}"{% endif %}>
+    <button type="button"
+            class="btn {{ current == 'to_watch' ? 'btn-primary' : 'btn-outline-primary' }}"
+            data-watchlist-target="button"
+            data-status="to_watch"
+            data-active-class="btn-primary"
+            data-inactive-class="btn-outline-primary"
+            data-action="click->watchlist#toggle"
+            data-watchlist-status-param="to_watch"
+            aria-pressed="{{ current == 'to_watch' ? 'true' : 'false' }}">À voir</button>
+
+    <button type="button"
+            class="btn {{ current == 'watched' ? 'btn-success' : 'btn-outline-success' }}"
+            data-watchlist-target="button"
+            data-status="watched"
+            data-active-class="btn-success"
+            data-inactive-class="btn-outline-success"
+            data-action="click->watchlist#toggle"
+            data-watchlist-status-param="watched"
+            aria-pressed="{{ current == 'watched' ? 'true' : 'false' }}">Déjà vu</button>
+    <span class="visually-hidden" role="status" aria-live="polite" data-watchlist-target="message"></span>
+</div>
