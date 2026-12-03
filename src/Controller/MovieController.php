@@ -11,6 +11,8 @@ use Symfony\Component\Routing\Attribute\Route;
 use App\Repository\MovieRepository;
 use App\Entity\Movie;
 use App\Form\MovieType;
+use App\Entity\User;
+use App\Repository\WatchlistItemRepository;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 final class MovieController extends AbstractController
@@ -44,21 +46,33 @@ final class MovieController extends AbstractController
     //     ]);
     // }
 
-    #[Route('/catalogue/{id}', name : 'app_movie_show', requirements:['id' => '\d+'], methods: ['GET'])]
-    public function show(MovieRepository $MovieRepository, int $id) : Response{
+    #[Route('/catalogue/{id}', name : 'app_movie_show', requirements:['id' => '\d+'])]
+    public function show(MovieRepository $MovieRepository, WatchlistItemRepository $watchlistRepository, int $id) : Response{
         $movie = $MovieRepository->find($id);
         if (!$movie) {
             throw $this->createNotFoundException('Film introuvable');
         }
-        return $this->render('movie/show.html.twig', ['movie' => $movie ]);
+
+        // État du film dans la liste du membre connecté (pour les boutons À voir / Déjà vu)
+        $user = $this->getUser();
+        $watchStatus = $user instanceof User
+            ? $watchlistRepository->findOneByUserAndMovie($user, $movie)?->getStatus()?->value
+            : null;
+
+        return $this->render('movie/show.html.twig', ['movie' => $movie, 'watchStatus' => $watchStatus]);
 
     }
 
     #[Route('/catalogue', name : 'app_movie_list', methods: ['GET','POST'])]
-    public function index(MovieRepository $MovieRepository): Response
+    public function index(MovieRepository $MovieRepository, WatchlistItemRepository $watchlistRepository): Response
     {
         $movies = $MovieRepository->findAllWithCategory();
-        return $this->render('movie/index.html.twig', ['movies' => $movies]);
+
+        // id du film => état dans la liste du membre connecté (vide si visiteur)
+        $user = $this->getUser();
+        $watchStatuses = $user instanceof User ? $watchlistRepository->findStatusMapForUser($user) : [];
+
+        return $this->render('movie/index.html.twig', ['movies' => $movies, 'watchStatuses' => $watchStatuses]);
     }
 
 
