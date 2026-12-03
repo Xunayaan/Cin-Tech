@@ -9,7 +9,7 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class HomeController extends AbstractController
 {
-    #[Route('/app_home', name: 'app_home')]
+    #[Route('/', name: 'app_home')]
     public function index(Request $request): Response
     {
         $hello = $request->query->get('tag','general');
