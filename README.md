@@ -1,6 +1,6 @@
 # CinéTech — Ma Liste (À voir / Déjà vu)
 
-Plateforme Symfony de catalogue de films. 
+Plateforme Symfony de catalogue de films. Vous trouverez la documentation finale du projet en racine du repository "Documentation.pdf" .
 
 - boutons **« À voir »** et **« Déjà vu »** sur le catalogue et sur la fiche d'un film, qui basculent **sans recharger la page** (AJAX) ;
 - entrée **« Ma Liste »** dans le menu, avec un onglet *À voir* et un onglet *Déjà vu* ;
